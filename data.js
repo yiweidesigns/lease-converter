@@ -197,7 +197,7 @@ window.LC_DATA = (() => {
   ];
 
   // Date the benchmark figures were last checked against new releases.
-  const CHECKED = "23 Nov 2026";
+  const CHECKED = "30 Nov 2026";
 
   return { UNITS, PERIODS, FX_FALLBACK, CURRENCIES, MARKETS, CHECKED };
 })();
