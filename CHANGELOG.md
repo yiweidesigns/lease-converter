@@ -2,6 +2,21 @@
 
 Releases are numbered by the app's cache version (`VERSION` in `sw.js`). Weekly benchmark updates change only the figures in `data.js` and aren't listed here.
 
+## v13, 11 Dec 2026: a new Convert screen, motion, and a new About page
+
+A redesign of the whole app. Convert is now a sentence you fill in, and everything moves.
+
+- **Convert reads like the quote.** "A 1,200 sq ft shop in the UK at £85 psf a year." Tap any white word to change it. Area and Rent open a number pad from the bottom, with the unit, whole-space total and rent period above the keys and a live preview of the answer.
+- **One dark answer card** with the rent in the destination's own terms in large type, then the area and the monthly total. Its ⓘ button shows how many market notes to check before you quote.
+- **Your last quote is kept.** Within 30 minutes it's all still there. After that the figures start blank, and for 24 hours the card offers your last quote back with Restore.
+- **Copied looks different:** the Copy button turns white with a dark outline while it says Copied.
+- **Motion everywhere:** soft springs on the sheets, answer, Swap, tabs, market rows and the language menu, and digits that pop in as you type. Reduce Motion turns them into fades.
+- **New About page.** A note box sends feedback straight to the maker (add an email if you'd like a reply), and a small paper plane flies off when you send it. Preferences and the Disclaimer fold away behind toggles.
+- **Preferences:** Appearance (Auto, Light or Dark, with a new dark theme), Quote tips to hide the ⓘ notes, and a Default location for Convert ("None" reopens on the market you used last).
+- **Markets** is one searchable list: tap a market to see its area basis and what to check.
+- **Removed:** the Trends page and the rent benchmarks in the market guides. The footer notes are gone too; the exchange-rate date now sits under the answer and in About → Disclaimer.
+- **New look:** DM Sans type, a warm grey page, and larger ruler and globe icons without circles. On a computer the app shows in a phone-sized frame.
+
 ## v12, 24 Nov 2026: a design system, and a tidier look
 
 Under the hood the app now runs on a small design system: one set of colours, type sizes and spacing, and one definition for each button, menu and control. The same system lives in the Figma design file. What you'll see:

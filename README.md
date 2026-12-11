@@ -19,28 +19,28 @@ Lease Convert is a small, fast web app that turns a rent and an area into anothe
 
 ## What it does
 
-**Convert.** Built for one-handed use on a phone, with everything on one screen:
+**Convert.** Built for one-handed use on a phone, with the whole quote and answer on one screen:
 
-- **From card: your market and your numbers.** Tap the From market's name to pick from a list that shows how each market quotes rent. The app remembers your last From market, so most of the time you only change To. Under it, type the **Area** and the **Rent**; both add thousand separators as you type.
-- **Rent per unit or for the whole space.** Tap the blue unit label in the Rent box (for example "/ sq ft / mo") to switch between a rent per sq ft (or m², tsubo…) and the **total rent for the whole space**, the way US and Australian listings often quote it (e.g. 10,000 sq ft at US$5,000,000 a year). A total needs the area to work out the rate.
-- Each market's usual unit and period are filled in for you, and the currency always follows the From market. If a quote uses a different unit or period, tap **Change**: one **Unit** setting covers both the area and the rent, and **Rent per** sets day, month or year.
-- **Swap** between the cards reverses the conversion and carries your figures across.
-- **To card: the destination and the answer.** Tap the To market's name to change it. The card shows, in that market's own terms:
-  - the area in its unit
-  - the rent as that market would quote it
-  - the total rent for the space
-  - a short warning where the market has a known quirk, such as key money in Korea or gross-area shop listings in Hong Kong
-- **Change how the result is shown** with three toggles, in the same order as the results: area in m², sq ft or ping/tsubo/pyeong; rent per day, month or year; and the destination's currency, yours, or US$.
-- **Copy the result** to paste into WhatsApp, WeChat or an email. It copies a short summary of the area, rent and total rent (and the total you typed, if you entered one) with the exchange rate and its date, and the route and total lines appear in bold where the app supports it.
-- **Language.** The globe at the end of the navigation bar opens an App language menu. Only English is available so far; Simplified Chinese, Traditional Chinese and Japanese are marked "Coming soon".
+- **Type the quote as a sentence.** The screen reads like the quote you were given: "A **1,200 sq ft** shop in **the UK** at **£85 psf** a year." Tap any white word to change it.
+  - **Area** and **Rent** open a number pad that slides up from the bottom, with the unit (m², sq ft, or the market's own ping, tsubo or pyeong) above the keys. A live line shows the converted figure while you type.
+  - In the Rent pad, choose **Per sq ft** (or m², tsubo…) or **Whole space**, the way US and Australian listings often quote a total, and the **day, month or year** the rent covers.
+  - Tap the market to pick from a list of all 15 markets. Each market's usual unit and period are filled in for you, and the currency always follows the market.
+- **The answer card** shows the rent in the destination market's own terms in large type, with the area in its unit and the total rent a month. Tap the destination name on the card to change it.
+- **ⓘ Check before you quote.** Where a market has a known quirk (key money in Korea, gross-area shop listings in Hong Kong, Zone A in London), a small button on the card shows how many notes to check, and opens them under the answer.
+- **Swap** reverses the conversion and carries your figures across.
+- **Copy result** copies a two-line summary to paste into WhatsApp, WeChat or an email: the quote as typed, then the converted rent, area and monthly total. The button turns white with a tick while it says Copied.
+- **Your last quote is kept.** Come back within 30 minutes and everything is still filled in. After that the app opens with blank figures, and for 24 hours the empty answer card offers your last quote back with a **Restore** button.
+- **Language.** The globe at the top right opens an App language menu. Only English is available so far; Simplified Chinese, Traditional Chinese and Japanese are marked "Coming soon".
 
-**Moving between pages.** Tap a tab in the navigation bar, slide your finger along the bar to drag the highlight to another tab, or swipe the page left or right.
+**Markets.** For each of the 15 markets: how rent is quoted, the area basis, and what to check before you quote. Search by market or currency, and tap a row to open it.
 
-**Market guides.** For each market: the area unit, quoting period, currency, area basis, what the headline rent includes, retail-specific notes, and the latest benchmark with its source.
+**About.** Tap the ruler at the top left. It has:
 
-**Trends.** The latest headline retail rent for every market, in local terms and normalised to US$ per m² per month, sorted highest first.
+- **A note box** to send feedback straight to the maker, with an optional email if you'd like a reply.
+- **Preferences:** Appearance (Auto, Light or Dark), Quote tips (turns the ⓘ notes on the answer card off), and Default location, the market Convert opens with ("None" reopens on the market you used last).
+- **Disclaimer,** with the date of the exchange rates in use.
 
-**About.** Tap the ruler logo at the start of the navigation bar (or "About & feedback" in the footer) for a short page about the app and a way to send feedback.
+**Motion.** Sheets, the answer, Copy, Swap, tabs and the menus move with soft springs, and a small paper plane carries your note away when you send it. With Reduce Motion turned on, these become plain fades or no motion.
 
 ## Markets covered
 
@@ -79,33 +79,30 @@ It opens full-screen like a native app. After the first visit it also works offl
 
 | Data | Source | Updated |
 |---|---|---|
-| Exchange rates | [open.er-api.com](https://open.er-api.com) | The source publishes daily. The app checks for new rates each time it opens, at most every 12 hours. |
-| Rent benchmarks | CBRE, JLL and Cushman & Wakefield research, plus Korea Real Estate Board, Knight Frank (London) and reputable press that cites these | The sources publish quarterly. The data is checked for new releases every week. |
-| Quoting conventions | Broker research, confirmed against local market practice | Reviewed as needed |
+| Exchange rates | [open.er-api.com](https://open.er-api.com) | The source publishes daily. The app loads the latest rates each time it opens and keeps the last ones on your phone for offline use. |
+| Quoting conventions and market notes | Broker research, confirmed against local market practice | Reviewed as needed |
 
-Each benchmark in the app links to its original source and shows when it was last checked.
-
-> **Disclaimer:** All figures are indicative and come from public research. Conventions vary by landlord and building. Always verify a quote's area basis, what's included (service charge, management fee, outgoings), and the latest figures before advising a client.
+> **Disclaimer:** All figures are indicative. Exchange rates are mid-market. Conventions vary by landlord and building. Always verify a quote's area basis, what's included (service charge, management fee, outgoings), and the current figures before advising a client.
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript, with no framework, build step or dependencies.
+Plain HTML, CSS and JavaScript, with no framework and no build step. The only library is [Motion](https://motion.dev), kept as a local file.
 
 ```
-index.html             Page structure and the views (Convert, Markets, Trends, About)
-CHANGELOG.md           What changed in each release
-app.css                Design tokens and components, light and dark themes, responsive layout
-styleguide.html        Living style guide: every token and component, drawn by app.css
-DESIGN-SYSTEM.md       How the tokens and components are organised, and how they map to Figma
-app.js                 Conversion logic, routing, exchange-rate loading
-data.js                Market conventions and rent benchmarks (the file the weekly update edits)
-sw.js                  Service worker for offline use
-manifest.webmanifest   Home-screen app settings
+index.html               Page structure: Convert, Markets and About
+CHANGELOG.md             What changed in each release
+app.css                  Colours, type and components, light and dark themes, phone and desktop layout
+app.js                   Conversion maths, sheets, pages, exchange rates, feedback
+motion/tokens.js         Every animation duration, easing and spring, in one place
+vendor/motion-15.0.2.js  The Motion animation library
+data.js                  Market conventions, notes and fallback exchange rates
+sw.js                    Service worker for offline use
+manifest.webmanifest     Home-screen app settings
 ```
 
-- **Design system:** colours, type, spacing and radii are CSS variables at the top of `app.css`, and every button, menu, card and control is a named component built only from them. The same tokens and components live in the Figma design file. Open `styleguide.html` to see them all.
-- **Accessibility:** every input is labelled, results are announced to screen readers, keyboard focus is visible, the market list works with the keyboard (arrows, Enter, Esc), and the app respects Reduce Motion (no springs, tilts or slides) and Reduce Transparency. Swiping and dragging are shortcuts; every page is also one tap away in the navigation bar. Most tap targets are 36–44px tall; Copy Result and the Rent unit button are 32px, and small text links get a larger invisible tap area. Text passes 4.5:1 contrast in light and dark.
-- **Privacy:** there are no accounts, no tracking and no analytics. The only outside request is for exchange rates.
+- **Phone first:** on a phone the app fills the screen. On a computer it shows in a phone-sized frame in the middle of the page.
+- **Accessibility:** every control is labelled, the answer is announced to screen readers, keyboard focus is visible, and the app respects Reduce Motion. Text boxes use 16px type so iPhone doesn't zoom in when you tap them.
+- **Privacy:** there are no accounts, no tracking and no analytics. Your settings and last quote stay on your phone. The app loads exchange rates from open.er-api.com and fonts from Google Fonts. A feedback note, and the email you add to it, are sent to the app's [Supabase](https://supabase.com) database only when you press Send, together with the app version and the two markets on screen. Notes can be added but not read with the key in the app.
 
 ### Run it locally
 
@@ -113,10 +110,8 @@ manifest.webmanifest   Home-screen app settings
 python3 -m http.server 5178
 ```
 
-Then open <http://localhost:5178>.
+Then open <http://localhost:5178/?test> (`?test` keeps the developer motion panel from loading on your own machine).
 
-### Updating the data
-
-Benchmarks live in `data.js`. Each market has one `bench` object (value, unit, period, source, date, link).
+### Changing it
 
 After changing any file, bump the `?v=` numbers in `index.html` and `VERSION` in `sw.js`, so that installed copies pick up the change.

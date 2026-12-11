@@ -169,7 +169,7 @@ window.LC_DATA = (() => {
       caution: "UK high-street rents are often quoted Zone A, which applies only to the front 20 ft of the shop. The rent per actual sq ft is lower, so a Zone A rate converted here overstates the total rent.",
       bench: { value: 2750, unit: "sqft", period: "year", freq: "Annual (C&W Main Streets Across the World)", what: "New Bond Street, London, prime Zone A", src: "C&W", when: "Nov 2025", change: "World's most expensive street", trend: "up",
                url: "https://www.cushmanwakefield.com/en/united-kingdom/news/2025/11/new-bond-street-in-london-named-worlds-most-expensive-retail-destination-for-first-time",
-               extra: "Oxford Street prime Zone A: £900 per sq ft per year, back at mid-2019 levels (Knight Frank, Q2 2026).",
+               extra: "Oxford Street prime Zone A: £900 per sq ft per year, stable in Q3 (Knight Frank, Q3 2026).",
                note: "Zone A rate, not comparable with other markets" },
     },
     {
@@ -197,7 +197,7 @@ window.LC_DATA = (() => {
   ];
 
   // Date the benchmark figures were last checked against new releases.
-  const CHECKED = "30 Nov 2026";
+  const CHECKED = "7 Dec 2026";
 
   return { UNITS, PERIODS, FX_FALLBACK, CURRENCIES, MARKETS, CHECKED };
 })();
