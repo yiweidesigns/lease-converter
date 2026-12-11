@@ -2,7 +2,7 @@
 
 **Convert retail rents and floor areas between Asia-Pacific, US and UK markets, in the way each market actually quotes them.**
 
-**→ Open the app: [joycezhongg-learning.github.io/lease-converter](https://joycezhongg-learning.github.io/lease-converter/)**
+**→ Open the app: [yiweidesigns.github.io/lease-converter](https://yiweidesigns.github.io/lease-converter/)**
 
 Retail leasing has no common standard for quoting rent:
 
